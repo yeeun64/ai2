@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research task checkpoint",
+  "type": "object",
+  "required": [
+    "task_id",
+    "status",
+    "empirical",
+    "evidence"
+  ],
+  "properties": {
+    "task_id": {
+      "pattern": "^T00[0-9]$|^T010$",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "not_started",
+        "running",
+        "completed",
+        "waiting_annotation",
+        "blocked_source",
+        "blocked_resource",
+        "failed_validation",
+        "not_applicable"
+      ]
+    },
+    "empirical": {
+      "type": "boolean"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

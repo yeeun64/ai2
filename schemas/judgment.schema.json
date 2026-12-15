@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blinded human judgment",
+  "type": "object",
+  "required": [
+    "rater_id",
+    "triplet_id",
+    "response",
+    "elapsed_ms",
+    "blinded",
+    "record_origin",
+    "is_repeat"
+  ],
+  "properties": {
+    "rater_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "triplet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "response": {
+      "enum": [
+        "left",
+        "right",
+        "similar",
+        "difficult"
+      ]
+    },
+    "elapsed_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blinded": {
+      "const": true
+    },
+    "record_origin": {
+      "const": "human"
+    },
+    "is_repeat": {
+      "type": "boolean"
+    },
+    "recognized": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

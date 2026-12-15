@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research scope",
+  "type": "object",
+  "required": [
+    "scope_id",
+    "role",
+    "exhibition_ids",
+    "frame_sha256",
+    "split_version"
+  ],
+  "properties": {
+    "scope_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "enum": [
+        "pilot",
+        "discovery",
+        "confirmation"
+      ]
+    },
+    "exhibition_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "frame_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "split_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

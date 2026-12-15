@@ -1,0 +1,12 @@
+{
+  "status": "not_run",
+  "empirical": false,
+  "exhibitions": null,
+  "walls": null,
+  "delta": null,
+  "p": null,
+  "monte_carlo_standard_error": null,
+  "reference_interval": null,
+  "protocol_sha256": null,
+  "input_lock_sha256": null
+}

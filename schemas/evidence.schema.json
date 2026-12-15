@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified evidence record",
+  "type": "object",
+  "required": [
+    "path",
+    "sha256",
+    "kind",
+    "scope_id"
+  ],
+  "properties": {
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "scope_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "source",
+        "environment",
+        "review",
+        "empirical",
+        "synthetic",
+        "protocol",
+        "reproduction"
+      ]
+    }
+  }
+}

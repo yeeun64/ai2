@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artwork instance",
+  "type": "object",
+  "required": [
+    "instance_id",
+    "wall_id",
+    "slot",
+    "identity_resolution",
+    "identity_source",
+    "annotation_status",
+    "object_id",
+    "canonical_sha256",
+    "series_review_complete",
+    "series_relation"
+  ],
+  "properties": {
+    "instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wall_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "object_id": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "canonical_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity_resolution": {
+      "enum": [
+        "exact_object",
+        "image_family_only",
+        "unresolved"
+      ]
+    },
+    "identity_source": {
+      "enum": [
+        "official_work_marker",
+        "official_work_list",
+        "official_caption",
+        "catalogue_cross_reference",
+        "human_visual_adjudication",
+        "model_candidate_only",
+        "unknown"
+      ]
+    },
+    "annotation_status": {
+      "enum": [
+        "proposed",
+        "reviewed",
+        "adjudicated",
+        "rejected"
+      ]
+    },
+    "series_review_complete": {
+      "type": "boolean"
+    },
+    "series_relation": {
+      "enum": [
+        "known_same_series",
+        "known_pendant",
+        "multipart_single_object",
+        "none_documented",
+        "unknown"
+      ]
+    }
+  }
+}

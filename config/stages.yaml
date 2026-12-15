@@ -1,0 +1,91 @@
+T000.probe:
+  roles: [pilot, discovery, confirmation]
+  requires: []
+  produces: [environment_probe]
+T001.snapshot:
+  roles: [pilot, discovery]
+  requires: [source_manifest]
+  produces: [metadata_ready, scope_manifest]
+T001.confirm_scope:
+  roles: [confirmation]
+  requires: [design:protocol_lock, design:frozen_split, source_manifest]
+  produces: [confirm_scope]
+T002.inventory:
+  roles: [pilot, discovery, confirmation]
+  requires: [scope_identity, source_permissions]
+  produces: [photo_manifest]
+T002.acquire:
+  roles: [pilot, discovery, confirmation]
+  requires: [photo_manifest, metadata_ready]
+  produces: [installation_ready]
+T002.canonical:
+  roles: [pilot, discovery, confirmation]
+  requires: [identity_candidates, metadata_ready, source_permissions]
+  produces: [canonical_ready]
+T003.propose:
+  roles: [pilot, discovery, confirmation]
+  requires: [photo_manifest]
+  produces: [identity_candidates, review_packets]
+T003.adjudicate:
+  roles: [pilot, discovery, confirmation]
+  requires: [review_packets, installation_ready, human_wall_reviews]
+  produces: [reviewed_wall_graph, gold_observations]
+T004.measurement:
+  roles: [pilot, discovery]
+  requires: [gold_observations, reviewed_wall_graph]
+  produces: [gold_qc, feasibility]
+T004.prepare:
+  roles: [pilot, discovery]
+  requires: [encoded_features, human_design]
+  produces: [blind_stimuli]
+T004.responses:
+  roles: [pilot, discovery]
+  requires: [blind_stimuli, ethics_decision, human_responses]
+  produces: [human_qc]
+T005.encode:
+  roles: [pilot, discovery, confirmation]
+  requires: [canonical_ready, weights_registry, cuda_verified]
+  produces: [encoded_features, gpu_profile]
+T005.pairs:
+  roles: [pilot, discovery, confirmation]
+  requires: [encoded_features, reviewed_wall_graph]
+  produces: [pair_features]
+T006.fit:
+  roles: [discovery]
+  requires: [pair_features, discovery_identity, gold_qc]
+  produces: [fitted_baseline]
+T006.simulate:
+  roles: [discovery]
+  requires: [fitted_baseline, feasibility, gold_qc, meaningful_effect_decision]
+  produces: [design_simulation]
+T006.freeze:
+  roles: [discovery]
+  requires: [fitted_baseline, design_simulation, feasibility, gold_qc, human_qc,
+             gpu_profile, validated_decisions, split_proposal, weights_registry]
+  produces: [protocol_lock, frozen_split]
+T007.lock_input:
+  roles: [confirmation]
+  requires: [design:protocol_lock, design:frozen_split, confirm_scope, pair_features,
+             reviewed_wall_graph]
+  produces: [confirm_input_lock]
+T007.analyze:
+  roles: [confirmation]
+  requires: [design:protocol_lock, design:fitted_baseline, confirm_input_lock]
+  produces: [e1_results, e3_results]
+T008.supplement:
+  roles: [confirmation]
+  requires: [e1_results, corroborating_sources, human_domain_review]
+  produces: [supplementary_results]
+T009.methods:
+  roles: [pilot, discovery, confirmation]
+  requires: [environment_probe]
+  produces: [methods_draft]
+T009.results:
+  roles: [confirmation]
+  requires: [methods_draft, e1_results, e3_results, supplementary_results,
+             design:gold_qc, design:human_qc]
+  produces: [paper_results]
+T010.audit:
+  roles: [pilot, discovery, confirmation]
+  requires: [environment_probe]
+  produces: [checkpoint_audit]

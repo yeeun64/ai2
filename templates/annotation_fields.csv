@@ -1,0 +1,1 @@
+record_id,reviewer_code,exhibition_id,photo_id,wall_id,state_id,state_basis,coverage,both_wall_bounds,full_hanging_area_observed,single_row,one_plane,slot,instance_id,bbox_xyxy,identity_resolution,object_id,identity_source,canonical_sha256,series_relation,series_review_complete,evidence_url,elapsed_ms,notes

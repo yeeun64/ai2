@@ -1,0 +1,45 @@
+spec_version: "1.0"
+seed: 20261207
+strata: [[1929, 1949], [1950, 1969], [1970, 1989]]
+pilot_per_stratum: 4
+initial_confirmation_review_budget: 36
+min_wall_size: 4
+protocol_locked: false
+allow_confirmatory: false
+population_generalization: false
+effect_target_status: unestablished
+permutation_draws: 9999
+alpha: 0.05
+ridge_alpha: [0.1, 1, 10, 100]
+human_reweight_draws: 2000
+primary_model:
+  name: dinov2_vitb14
+  resolution: 448
+  dimension: 768
+  inference_dtype: fp16
+  output_dtype: fp32
+  pooling: cls
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  padding_rgb: [0.485, 0.456, 0.406]
+  padding_attention_mask: false
+  mask_token_replacement: false
+  initial_microbatch: 1
+  vram_budget_gib: 20
+  revision: null
+  weights_sha256: null
+sources:
+  exhibitions:
+    url: https://raw.githubusercontent.com/MuseumofModernArt/exhibitions/5e1ce97416613068832255bdc4ddccc0fec7c508/MoMAExhibitions1929to1989.csv
+    commit: 5e1ce97416613068832255bdc4ddccc0fec7c508
+    git_blob: 66a7299085d15921baaa36a09dbf71108d1a9717
+    sha256: d9e86c86fa5c379dd1aba588dfc35378a1276181c7334aa94c37d8c6fc12040e
+    size: 10773624
+    encoding: cp1252
+  collection:
+    url: https://media.githubusercontent.com/media/MuseumofModernArt/collection/ab2baa0f940b1df1251395eb4c2c70aaf8073af1/Artworks.csv
+    commit: ab2baa0f940b1df1251395eb4c2c70aaf8073af1
+    lfs_pointer_blob: f032a44421e931f5a58b4a33b6cd83aa9d8cc73a
+    sha256: b233c327c48d51a885409b9fc0ae48e7c79ccef1cce9df697e46c8c1207648bd
+    size: 73494895
+    encoding: utf-8-sig
