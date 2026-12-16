@@ -1,5 +1,7 @@
 # MoMA installation-photograph research
 
+[Read the final paper (PDF) · 최종 논문 보기](paper.pdf)
+
 This repository documents a computational study of spatial relationships among regions detected in MoMA installation photographs. It contains the analysis code, synthetic test fixtures and derived numerical inputs needed to replay the principal statistical comparisons on a CPU.
 
 ## Findings
@@ -30,4 +32,4 @@ PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 - [Local source import and optional GPU encoding](docs/local-inputs.md)
 - [Archived task plans](archive/README.md)
 
-The public materials use repository-local numeric IDs and omit source photographs, model weights, study-participant materials and manuscript drafts. The underlying museum content retains its own terms of use.
+The replay datasets use repository-local numeric IDs. The paper credits the museum sources for its figures. The underlying museum content retains its own terms of use.

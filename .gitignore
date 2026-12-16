@@ -26,6 +26,7 @@ runs/**/*.tmp
 
 # Local research materials and private publication files
 *.pdf
+!/paper.pdf
 *.log
 *.bundle
 *.tar.gz
